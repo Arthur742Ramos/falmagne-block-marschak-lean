@@ -1,3 +1,4 @@
+/- Modified for Lean 4.36 compatibility: strong-induction case labels renamed to `ind`. -/
 module
 
 public import EconomicsNextProof.Path
@@ -22,7 +23,7 @@ lemma flow_inflow_nonneg (h : IsFlow q m) (A : Finset X) : 0 ≤ inflow q A := b
 lemma flow_zero_of_source_zero (h : IsFlow q 0) : ∀ A x, x ∈ A → q x A = 0 := by
   intro A
   induction hn : (Finset.univ \ A).card using Nat.strong_induction_on generalizing A with
-  | h n ih =>
+  | ind n ih =>
       intro x hx
       by_cases hU : A = Finset.univ
       · subst A
@@ -59,7 +60,7 @@ lemma exists_positive_path (h : IsFlow q m) (A : Finset X) (hpos : 0 < outflow q
     ∃ l : List X, l.Nodup ∧ l.toFinset = A ∧
       ∀ x B, pathFlow l x B ≠ 0 → 0 < q x B := by
   induction hn : A.card using Nat.strong_induction_on generalizing A with
-  | h n ih =>
+  | ind n ih =>
       obtain ⟨y, hy, hqy⟩ := (Finset.sum_pos_iff_of_nonneg (fun x hx => h.nonneg x A hx)).mp hpos
       by_cases he : A.erase y = ∅
       · have hsing : ({y} : Finset X) = A := by
@@ -179,7 +180,7 @@ theorem flow_decomposition [Nonempty X] (h : IsFlow q m) :
       (∀ x A, x ∈ A → μ.sum (fun l w => w * pathFlow l x A) = q x A) := by
   classical
   induction hn : (edgeSupport q).card using Nat.strong_induction_on generalizing q m with
-  | h n ih =>
+  | ind n ih =>
       by_cases hm0 : m = 0
       · subst m
         refine ⟨0, by simp, ?_, by simp, ?_⟩

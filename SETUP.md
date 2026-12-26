@@ -4,17 +4,17 @@
 
 The active project uses:
 
-- Lean `leanprover/lean4:v4.35.0-rc2`
-- Compiler commit `11acb17ec6b07a8f9e9173e6845197929540936b`
-- Mathlib commit `065356127b1dc0016f66b7283ce0ce2c4055aa55`
+- Lean `leanprover/lean4:v4.36.0`
+- Compiler commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`
+- Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - Elan `4.2.4`, build `227caca13`
 - Exact dependency revisions in `lake-manifest.json`
 
-This compiler/mathlib pairing matches Mathlib's own pinned `lean-toolchain` and
-meets the current Palomar minimum. Official sources:
+This pairing matches Mathlib's own pinned `lean-toolchain`. The links below
+identify the toolchain, dependencies and historical Palomar policy snapshot.
 
-- https://github.com/leanprover/lean4/releases/tag/v4.35.0-rc2
-- https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55
+- https://github.com/leanprover/lean4/releases/tag/v4.36.0
+- https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 - https://github.com/leanprover/elan/releases/tag/v4.2.4
 - https://github.com/PalomarRegistry/PalomarSubmission/blob/65f0154ed776cd26c224254aa57b379137f28b0d/toolchains.json
 
@@ -46,16 +46,39 @@ tar -xzf .toolchain/downloads/elan-v4.2.4.tar.gz -C .toolchain/downloads
 ELAN_HOME="$PWD/.toolchain/elan" .toolchain/downloads/elan-init \
   -y --no-modify-path --default-toolchain none
 source ./env.sh
-elan toolchain install leanprover/lean4:v4.35.0-rc2
+elan toolchain install leanprover/lean4:v4.36.0
 lake exe cache get
 lake build
 ```
 
-The checksum records downloaded bytes; it is not a detached publisher signature.
-Do not casually regenerate the exact dependency manifest. The matched Mathlib
-cache downloaded/decompressed all8915 expected artifacts in this environment.
+The checksum records the downloaded installer bytes. The checked-in manifest pins
+Mathlib and its transitive dependencies.
 
-## Verification and boundaries
+## Lean 4.36 compatibility check
+
+The three strong-induction cases in `EconomicsNextProof/Flow.lean` use the Lean
+4.36 case name `ind`. To reproduce the checks from the repository root, run
+
+```bash
+python3 scripts/build_standalone.py
+git diff --exit-code -- Challenge.lean Solution.lean
+python3 scripts/check_candidate.py
+lake build
+for target in EconomicsNextProof Solution; do
+  printf 'import %s\n#print axioms Falmagne.randomUtility_necessary\n#print axioms Falmagne.randomUtility_sufficient\n#print axioms Falmagne.falmagne_blockMarschak\n' "$target" | lake env lean --stdin
+done
+```
+
+The source check uses PyYAML. Both the modular proof and the standalone solution
+built locally. For each target the three axiom reports listed only `propext`,
+`Classical.choice`, and `Quot.sound`. The separate challenge retains its one
+intentional hole.
+
+## Historical verification on Lean 4.35.0-rc2
+
+The archived reports, hashes and independent kernel checks below refer to the
+earlier release candidate. The 4.36 update has been checked locally with Lean.
+The external verification workflows have not been rerun for this update.
 
 The rc2 targeted aggregate/examples/Challenge/Solution build and ordinary whole
 project build passed. Main theorem, necessity, and sufficiency axiom audits

@@ -9,8 +9,8 @@ root = Path(__file__).resolve().parent.parent
 required = ['Challenge.lean','Solution.lean','lean-toolchain','lakefile.toml','lake-manifest.json','formalization.yaml','comparator.json','LICENSE']
 for name in required:
     assert (root/name).is_file(), name
-assert (root/'lean-toolchain').read_text().strip() == 'leanprover/lean4:v4.35.0-rc2'
-assert '065356127b1dc0016f66b7283ce0ce2c4055aa55' in (root/'lakefile.toml').read_text()
+assert (root/'lean-toolchain').read_text().strip() == 'leanprover/lean4:v4.36.0'
+assert 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' in (root/'lakefile.toml').read_text()
 files = [root/'Challenge.lean', root/'Solution.lean', root/'EconomicsNextProof.lean', *sorted((root/'EconomicsNextProof').glob('*.lean'))]
 for p in files:
     text = p.read_text()
