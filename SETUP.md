@@ -79,6 +79,10 @@ intentional hole.
 The archived reports, hashes and independent kernel checks below refer to the
 earlier release candidate. The 4.36 update has been checked locally with Lean.
 The external verification workflows have not been rerun for this update.
+In particular, the historical advisory rendering workflow requires the
+previous Verso revision and will fail its reviewed-version guard on Lean
+4.36.0. See [the hosted workflow guide](reports/hosted-workflow-guide.md)
+for the exact pins and the remaining separate review gate.
 
 The rc2 targeted aggregate/examples/Challenge/Solution build and ordinary whole
 project build passed. Main theorem, necessity, and sufficiency axiom audits

@@ -75,7 +75,7 @@ fidelity:
     Singleton alternatives are included. The constructive local flow proof
     replaces a citation to general flow decomposition.
 review:
-  status: "Independent AI-assisted mathematical/source and implementation reviews passed; exact official-toolchain local kernel and axiom checks passed. Comparator and official hosted execution remain separately unverified."
+  status: "Independent AI-assisted mathematical/source and implementation reviews passed; local kernel and axiom checks passed on Lean 4.36.0. Separate independent external-kernel checks refer to the historical Lean 4.35.0-rc2 snapshot. Comparator and official hosted execution remain unverified."
   notes: >-
     The exact statement was reconciled with primary sources independently from
     proof construction. Review checked arbitrary cardinality, full menu domain,
