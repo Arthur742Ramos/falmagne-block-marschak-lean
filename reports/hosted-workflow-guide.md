@@ -2,8 +2,15 @@
 
 These manual workflows use the official PalomarSubmission pipeline at
 65f0154ed776cd26c224254aa57b379137f28b0d. They do not perform intake or registration.
-The source proof is unchanged from independently reviewed commit
-0049ad934c29fd53c06ba79a70ae5d633991aea2.
+This is a historical workflow record for the independently reviewed Lean
+4.35.0-rc2 snapshot at commit 0049ad934c29fd53c06ba79a70ae5d633991aea2.
+The Lean 4.36.0 port preserves the theorem statement, but the old advisory
+renderer is not ready to dispatch against it: the pinned pipeline resolves
+Verso v4.36.0 at 6674cf83c82a2c260bf5827d44e58f26568f7cbe, whereas the
+workflow guard requires historical Verso v4.35.0-rc2 at
+9f8096e40b31715b1d8d5997f15a0bd832f7e37d. A separately reviewed renderer
+update is required; do not bypass the guard or treat historical reports
+as 4.36 evidence. No new official verification or rendering was performed.
 
 The verifier explicitly selects the official supported GitHub-hosted
 palomar-standard-v1 profile. The renderer uses the same profile by default.
@@ -18,9 +25,11 @@ permission to publish source or grant OAuth workflow access. The narrow rule
 is described in independent-workflow-audit.md; all official confinement probes
 remain in place.
 
-After that specific permission and source publication, an authorized responsible
-maintainer may use the following. Set SOURCE_COMMIT to the exact published
-workflow commit; the renderer rejects any input different from its dispatched
+The following commands record the historical workflow usage only. Do not
+dispatch them against Lean 4.36.0 without the separate review described above.
+After the requisite specific permission and source publication, an authorized
+responsible maintainer could use them for an appropriate compatible snapshot.
+Set SOURCE_COMMIT to the exact published workflow commit; the renderer rejects any input different from its dispatched
 GitHub SHA. Avoid concurrent source changes while these checks are running.
 
 ```bash
