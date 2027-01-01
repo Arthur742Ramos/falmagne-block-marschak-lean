@@ -48,4 +48,8 @@ Development and Lean proof search were AI-assisted with GPT-6.1 Sol at High reas
 
 ## Verification status
 
+The [Lean 4.36 checks](SETUP.md#lean-436-compatibility-check) cover the modular proof and generated solution. The independent verification results below and the files in `reports/` refer to the earlier Lean 4.35.0-rc2 snapshot.
+
+### Historical verification
+
 This is a local candidate, not a registry acceptance. Exact toolchain, dependency pins, reproducibility instructions, and passed local gates are recorded in SETUP.md and reports. The manual Palomar verification/render workflows are pinned and independently reviewed. See reports/hosted-workflow-guide.md for exact bindings and the separate conditional runner-security approval prerequisite. Whole-package compilation, fresh Lean replay, strict-standard-axiom NanoDa replay and con-ron verified replay passed. Comparator statement/definition matching remains blocked by bubblewrap’s read-only /root mount; no sandbox bypass was used. Local checks must not be described as a passing official hosted standard-profile run: this development machine does not meet its execution-profile resource and runner requirements.
